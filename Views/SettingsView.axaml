@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ClipDL.ViewModels" x:Class="ClipDL.Views.SettingsView" x:DataType="vm:SettingsViewModel">
+    <Grid Margin="34,30" RowDefinitions="Auto,22,*">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Settings" Classes="PageTitle" />
+            <TextBlock Text="Manage ClipDL preferences, settings, and tools." Classes="Subtitle" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="16" Margin="0,0,8,8">
+          <Border Classes="Card" Padding="22">
+            <StackPanel Spacing="12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Download Folder" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="New downloads are saved to this folder." Classes="Caption" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,Auto">
+                    <TextBox Text="{Binding DownloadDirectory}" IsReadOnly="True" Classes="UrlInput" Height="44"
+                             AutomationProperties.Name="Current download folder" />
+                    <Button Grid.Column="2" Content="Browse…" Classes="Secondary" MinWidth="100" Height="44"
+                            Command="{Binding BrowseCommand}" AutomationProperties.Name="Choose download folder" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+          <Border Classes="Card" Padding="22">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Open folder after download" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="Automatically show the destination after a successful download." Classes="Caption" />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding OpenFolderAfterDownload}"
+                              OnContent="On" OffContent="Off" VerticalAlignment="Center"
+                              AutomationProperties.Name="Open folder after download" />
+            </Grid>
+        </Border>
+
+          <Border Classes="Card" Padding="22">
+            <StackPanel Spacing="15">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Tools" FontSize="18" FontWeight="SemiBold" />
+                  <TextBlock Text="Bundled tool health and manual YT-DLP maintenance." Classes="Caption" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Button Content="Open Folder" Classes="Secondary Compact"
+                          Command="{Binding OpenLocalFolderCommand}" ToolTip.Tip="%LOCALAPPDATA%\ClipDL"
+                          AutomationProperties.Name="Open ClipDL local folder" />
+                  <Button Content="Check for Updates" Classes="Secondary Compact"
+                          Command="{Binding CheckForUpdatesCommand}" AutomationProperties.Name="Check for YT-DLP updates" />
+                  <Button Content="Refresh" Classes="Secondary Compact"
+                          Command="{Binding RefreshToolsCommand}" AutomationProperties.Name="Refresh tool health" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="110,240,72,*"
+                    RowDefinitions="24,Auto,32,32">
+                <TextBlock Text="Tool" FontSize="13" FontWeight="SemiBold" Foreground="#CBD5E1" LetterSpacing="0.3"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="Version" FontSize="13" FontWeight="SemiBold" Foreground="#CBD5E1" LetterSpacing="0.3"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="Status" FontSize="13" FontWeight="SemiBold" Foreground="#CBD5E1" LetterSpacing="0.3"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="1" Text="YT-DLP" Classes="Caption" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding YtDlpInfo.VersionText}" Classes="Caption"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding YtDlpInfo.StatusText}" Classes="Caption"
+                           VerticalAlignment="Center" />
+                <Grid Grid.Row="1" Grid.Column="3" ColumnDefinitions="*,Auto" ColumnSpacing="10"
+                      MinHeight="36">
+                  <StackPanel Spacing="4" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding IsYtDlpUpToDate}">
+                      <TextBlock Text="✓" Foreground="{DynamicResource SuccessBrush}" FontSize="13"
+                                 FontWeight="Bold" VerticalAlignment="Center" />
+                      <TextBlock Text="YT-DLP is up to date." Foreground="{DynamicResource SuccessBrush}"
+                                 FontSize="12" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding ToolMessage}" Classes="Caption"
+                               IsVisible="{Binding HasToolMessage}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Content="Update" Classes="Primary Compact"
+                          IsVisible="{Binding IsUpdateAvailable}" VerticalAlignment="Center"
+                          Command="{Binding UpdateYtDlpCommand}" AutomationProperties.Name="Install stable YT-DLP update" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="FFMPEG" Classes="Caption" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding FfmpegInfo.ShortVersionText}" Classes="Caption"
+                           ToolTip.Tip="{Binding FfmpegInfo.VersionText}"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding FfmpegInfo.StatusText}" Classes="Caption"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="3" Text="FFPROBE" Classes="Caption" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding FfprobeInfo.ShortVersionText}" Classes="Caption"
+                           ToolTip.Tip="{Binding FfprobeInfo.VersionText}"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding FfprobeInfo.StatusText}" Classes="Caption"
+                           VerticalAlignment="Center" />
+              </Grid>
+
+              <Border Background="{DynamicResource SurfaceElevatedBrush}" CornerRadius="12" Padding="14">
+                <StackPanel Spacing="3">
+                  <TextBlock Text="JavaScript Runtime" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding JavaScriptRuntime}" Classes="Caption" />
+                  <TextBlock Text="{Binding JavaScriptRuntimeDetail}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+
+              <TextBlock Text="{Binding ToolError}" Foreground="#FCA5A5" IsVisible="{Binding HasToolError}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="ErrorCard" IsVisible="{Binding HasError}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#FECACA" TextWrapping="Wrap" />
+          </Border>
+          </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

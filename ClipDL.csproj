@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\clipdl.ico</ApplicationIcon>
+    <AssemblyName>ClipDL</AssemblyName>
+    <RootNamespace>ClipDL</RootNamespace>
+    <Product>ClipDL</Product>
+    <Title>ClipDL</Title>
+    <Description>A simple portable desktop application for downloading personal media from supported URLs.</Description>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Authors>ClipDL</Authors>
+    <Copyright>Copyright © 2026 ClipDL</Copyright>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ClipDLPackaged)' == 'true'">
+    <DefineConstants>$(DefineConstants);CLIPDL_PACKAGED</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <AvaloniaResource Include="Assets\**" />
+    <Content Include="Tools\**" Condition="'$(ClipDLPackaged)' != 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ClipDLPackaged)' == 'true'">
+    <EmbeddedResource Include="$(ClipDLToolArchive)" LogicalName="ClipDL.BundledTools.zip" />
+  </ItemGroup>
+
+  <Target Name="ValidateToolBundle" BeforeTargets="PrepareForBuild" Condition="'$(ClipDLPackaged)' == 'true'">
+    <Error Condition="!Exists('$(ClipDLToolArchive)')" Text="Create the single-file package using Packaging/Publish-SingleExe.ps1." />
+  </Target>
+
+  <Target Name="ExcludePackagedNativeSymbols" AfterTargets="ComputeFilesToPublish" Condition="'$(ClipDLPackaged)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>

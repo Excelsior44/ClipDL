@@ -1,0 +1,62 @@
+# .NET build output, packaging intermediates, and generated releases
+[Bb]in/
+[Oo]bj/
+/artifacts/
+/publish/
+/releases/
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.exe
+*.dll
+*.pdb
+
+# Downloaded development tools: keep their setup instructions in source control
+/Tools/*
+!/Tools/README.md
+
+# Local application data and download artifacts
+/SESSION_LOG.md
+ClipDL.settings.json
+ClipDL.history.json
+/Downloads/
+.clipdl-temporary/
+*.part
+*.ytdl
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.opus
+
+# Editor, agent, and machine-specific configuration
+.vs/
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Secrets, signing keys, logs, and temporary files
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+*.tmp
+*.bak
+*.old
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+

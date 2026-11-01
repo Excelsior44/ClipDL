@@ -1,0 +1,206 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ClipDL.ViewModels" x:Class="ClipDL.Views.DownloadView" x:DataType="vm:DownloadViewModel">
+    <Grid Margin="34,26" RowDefinitions="Auto,20,Auto,12,Auto,12,Auto,18,Auto,12,*">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Download Media" Classes="PageTitle" />
+            <TextBlock Text="Paste a single-media link from a supported site to get started." Classes="Subtitle" />
+        </StackPanel>
+        <Grid Grid.Row="2" ColumnDefinitions="*,12,Auto">
+            <Grid>
+                <TextBox Classes="UrlInput" Text="{Binding Url}" PlaceholderText="Paste a media URL here…"
+                         Padding="44,0,46,0" IsEnabled="{Binding !IsBusy}"
+                         AutomationProperties.Name="Media URL" />
+                <Path Width="16" Height="16" Margin="17,0,0,0"
+                      HorizontalAlignment="Left" VerticalAlignment="Center"
+                      Stroke="{DynamicResource SecondaryTextBrush}" StrokeThickness="1.8"
+                      StrokeLineCap="Round" StrokeJoin="Round" Stretch="Uniform"
+                      IsHitTestVisible="False"
+                      Data="M10.2,13.8 L13.8,10.2 M8.1,15.9 L6.7,17.3 A3.5,3.5 0 0 1 1.8,12.4 L5.4,8.8 A3.5,3.5 0 0 1 10.3,8.8 M15.9,8.1 L17.3,6.7 A3.5,3.5 0 0 0 12.4,1.8 L8.8,5.4 A3.5,3.5 0 0 0 8.8,10.3" />
+                <Button Width="32" Height="32" Margin="0,0,8,0" Padding="0"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        CornerRadius="16" Background="{DynamicResource SurfaceHoverBrush}"
+                        BorderThickness="0" Command="{Binding ClearUrlCommand}"
+                        IsVisible="{Binding HasUrl}" IsEnabled="{Binding !IsBusy}"
+                        AutomationProperties.Name="Clear media URL">
+                    <Path Width="10" Height="10" Stretch="Uniform"
+                          Stroke="{DynamicResource PrimaryTextBrush}" StrokeThickness="1.8"
+                          StrokeLineCap="Round" Data="M1,1 L9,9 M9,1 L1,9" />
+                </Button>
+            </Grid>
+            <Button Grid.Column="2" Classes="Primary" MinWidth="120" Height="52" Padding="14,0"
+                    VerticalContentAlignment="Center" Command="{Binding InspectCommand}" IsDefault="True"
+                    AutomationProperties.Name="Analyze media URL">
+                <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                    <Path Width="18" Height="18" Stretch="Uniform" Fill="White"
+                          Data="M9,3 L11,10 L18,12 L11,14 L9,21 L7,14 L0,12 L7,10 Z M18,2 L19,5 L22,6 L19,7 L18,10 L17,7 L14,6 L17,5 Z" />
+                    <TextBlock Text="Analyze" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+        <Border Grid.Row="4" Classes="ErrorCard" IsVisible="{Binding HasError}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <TextBlock Text="!" Foreground="#FCA5A5" FontWeight="Bold" />
+                <TextBlock Grid.Column="1" Text="{Binding ErrorMessage}" Foreground="#FECACA" TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+        <Border Grid.Row="6" Classes="Card" Height="280">
+            <Grid Margin="28">
+                <StackPanel IsVisible="{Binding IsEmpty}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
+                    <Border Width="80" Height="80" CornerRadius="24" Background="{DynamicResource AccentSoftBrush}">
+                        <Grid Width="34" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Stretch="Fill" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.8"
+                                  StrokeJoin="Round" Data="M2,2 L32,2 L32,28 L2,28 Z" />
+                            <Path Width="11" Height="14" Stretch="Fill" Fill="{DynamicResource AccentBrush}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Data="M1,1 L10,7 L1,13 Z" />
+                        </Grid>
+                    </Border>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Paste a link to get started" FontSize="22" FontWeight="SemiBold"
+                                   TextAlignment="Center" />
+                        <TextBlock Text="Your media preview and quality options will appear here." Classes="Subtitle"
+                                   FontSize="15" TextAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Spacing="14">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                            <Border Classes="MetadataPill"><TextBlock Text="YouTube" Classes="Caption" FontSize="13" /></Border>
+                            <Border Classes="MetadataPill"><TextBlock Text="X / Twitter" Classes="Caption" FontSize="13" /></Border>
+                            <Border Classes="MetadataPill"><TextBlock Text="Instagram" Classes="Caption" FontSize="13" /></Border>
+                            <Border Classes="MetadataPill"><TextBlock Text="TikTok" Classes="Caption" FontSize="13" /></Border>
+                        </StackPanel>
+                        <TextBlock Text="Other YT-DLP supported sites may work too." Classes="Caption"
+                                   FontSize="13" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding IsInspecting}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Spacing="14" Width="280">
+                    <ProgressBar IsIndeterminate="True" Height="5" />
+                    <TextBlock Text="Inspecting media…" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="ClipDL is asking YT-DLP for media details." Classes="Subtitle" HorizontalAlignment="Center" />
+                    <Button Classes="Secondary" Content="Cancel" HorizontalAlignment="Center"
+                            Command="{Binding InspectCancelCommand}" AutomationProperties.Name="Cancel analysis" />
+                </StackPanel>
+                <Grid IsVisible="{Binding HasMedia}" ColumnDefinitions="260,24,*">
+                    <Border CornerRadius="16" ClipToBounds="True" Background="{DynamicResource SurfaceElevatedBrush}"
+                            Height="210" VerticalAlignment="Top">
+                        <Grid>
+                            <Path Width="32" Height="26" Stretch="Uniform"
+                                  Stroke="{DynamicResource SecondaryTextBrush}" StrokeThickness="1.6"
+                                  StrokeLineCap="Round" StrokeJoin="Round"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  IsVisible="{Binding !HasThumbnail}"
+                                  Data="M2,2 L30,2 L30,24 L2,24 Z M5,20 L12,13 L17,18 L21,14 L28,21 M21,7 A2,2 0 1 0 25,7 A2,2 0 1 0 21,7" />
+                            <Image Source="{Binding Thumbnail}" Stretch="Uniform" IsVisible="{Binding HasThumbnail}" />
+                            <Border Background="#D9111318" CornerRadius="7" Padding="8,5"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,9,9">
+                                <TextBlock Text="{Binding DurationText}" FontSize="12" FontWeight="SemiBold" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="2" Spacing="11">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="{Binding Media.Title}" FontSize="18" FontWeight="SemiBold"
+                                       TextWrapping="Wrap" MaxLines="2" />
+                            <TextBlock Text="{Binding Media.Creator}" Classes="Subtitle" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                            <TextBlock Text="{Binding Media.Platform}" Classes="Subtitle" FontSize="13" />
+                            <TextBlock Text="•" Classes="Caption" />
+                            <TextBlock Text="{Binding DurationText}" Classes="Subtitle" FontSize="13" />
+                            <TextBlock Text="•" Classes="Caption" />
+                            <TextBlock Text="{Binding ResolutionText}" Classes="Subtitle" FontSize="13" />
+                            <TextBlock Text="•" Classes="Caption" />
+                            <TextBlock Text="{Binding SourceContainerText}" Classes="Subtitle" FontSize="13" />
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*,12,*,12,150" Margin="0,4,0,0">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Format" Classes="Caption" />
+                                <ComboBox ItemsSource="{Binding MediaTypeOptions}" SelectedItem="{Binding SelectedMediaType}"
+                                          IsEnabled="{Binding !IsDownloadActive}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="6" IsVisible="{Binding IsVideoMode}">
+                                <TextBlock Text="Quality" Classes="Caption" />
+                                <ComboBox ItemsSource="{Binding Media.Formats}" SelectedItem="{Binding SelectedQuality}"
+                                          IsEnabled="{Binding !IsDownloadActive}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="6" IsVisible="{Binding IsAudioMode}">
+                                <TextBlock Text="Audio format" Classes="Caption" />
+                                <ComboBox ItemsSource="{Binding AudioFormatOptions}" SelectedItem="{Binding SelectedAudioFormat}"
+                                          IsEnabled="{Binding Media.HasAudio}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <Button Grid.Column="4" Classes="Primary" Command="{Binding DownloadCommand}"
+                                    Height="42" Padding="12,0" VerticalAlignment="Bottom"
+                                    AutomationProperties.Name="Start download">
+                                <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                    <PathIcon Width="16" Height="16" Foreground="White"
+                                              Data="M5,20 L19,20 L19,18 L5,18 Z M19,10 L15,10 L15,3 L9,3 L9,10 L5,10 L12,17 Z" />
+                                    <TextBlock Text="Download" Foreground="White" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                        <TextBlock Text="No usable audio stream was found for this media."
+                                   Foreground="#FCA5A5" FontSize="12"
+                                   IsVisible="{Binding ShowNoAudioWarning}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="8">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Downloads" Classes="SectionTitle" />
+                <TextBlock Text="Your current download will appear here." Classes="Caption" />
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="10" Classes="Card" IsVisible="{Binding !HasDownloadActivity}"
+                BorderBrush="#3A4657" BorderThickness="1" CornerRadius="16">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5">
+                <PathIcon Width="25" Height="25" Foreground="{DynamicResource SecondaryTextBrush}"
+                          Data="M5,20 L19,20 L19,18 L5,18 Z M19,10 L15,10 L15,3 L9,3 L9,10 L5,10 L12,17 Z" />
+                <TextBlock Text="No downloads yet" FontSize="14" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" TextAlignment="Center" />
+                <TextBlock Text="After you download a media file, its progress will appear here."
+                           Classes="Caption" HorizontalAlignment="Center" TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="10" Classes="DownloadCard" IsVisible="{Binding HasDownloadActivity}">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,6,Auto,6,Auto">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding Media.Title}" FontWeight="SemiBold" MaxLines="1" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding CurrentDownloadState}" Foreground="{DynamicResource AccentBrush}"
+                                   FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Text="·" Classes="Caption" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding DownloadMediaTypeLabel}" Classes="Caption" VerticalAlignment="Center" />
+                        <TextBlock Text="·" Classes="Caption" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding DownloadQualityLabel}" Classes="Caption" VerticalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding DownloadPercentage, StringFormat={}{0:0}%}"
+                           FontWeight="SemiBold" VerticalAlignment="Center" />
+                <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Height="5" Minimum="0" Maximum="100"
+                             Value="{Binding DownloadPercentage}" IsIndeterminate="{Binding IsProgressIndeterminate}" />
+                <Grid Grid.Row="4" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DownloadDetails}" Classes="Caption"
+                                   MaxLines="1" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding DownloadError}" Foreground="#FCA5A5" FontSize="12"
+                                   IsVisible="{Binding HasDownloadError}" MaxLines="1"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="Compact" Content="Cancel" Height="34"
+                            Command="{Binding CancelDownloadExplicitlyCommand}"
+                            IsVisible="{Binding IsDownloadActive}" AutomationProperties.Name="Cancel download" />
+                    <Button Grid.Column="1" Classes="Compact" Content="Open Folder" Height="34"
+                            Command="{Binding OpenDownloadsFolderCommand}" IsVisible="{Binding CanOpenFolder}" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ClipDL.ViewModels" x:Class="ClipDL.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel" x:CompileBindings="False">
+    <Grid Margin="34,30" RowDefinitions="Auto,20,Auto,12,*">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="6">
+                <TextBlock Text="History" Classes="PageTitle" />
+                <TextBlock Text="Your successfully completed downloads." Classes="Subtitle" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="Clear History" Classes="Secondary"
+                    Command="{Binding ClearCommand}" IsVisible="{Binding HasEntries}" VerticalAlignment="Center" />
+        </Grid>
+
+        <Border Grid.Row="2" Classes="ErrorCard" IsVisible="{Binding HasActionMessage}">
+            <TextBlock Text="{Binding ActionMessage}" Foreground="#FECACA" TextWrapping="Wrap" />
+        </Border>
+
+        <Border Grid.Row="4" Classes="Card" IsVisible="{Binding IsEmpty}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                <Border Width="80" Height="80" CornerRadius="24" Background="{DynamicResource AccentSoftBrush}">
+                    <TextBlock Text="◷" FontSize="40" Foreground="{DynamicResource AccentBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="No downloads yet" FontSize="22" FontWeight="SemiBold"
+                           TextAlignment="Center" />
+                <TextBlock Text="Successfully completed downloads will show up here." Classes="Subtitle"
+                           FontSize="15" TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="4" IsVisible="{Binding HasEntries}" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Entries}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="HistoryCard" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,7,Auto,10,Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                    <TextBlock Text="{Binding Creator}" Classes="Caption"
+                                               TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding CompletedAtDisplay}" Classes="Caption"
+                                           VerticalAlignment="Top" Margin="0,2,0,0" />
+
+                                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8">
+                                    <Border Classes="MetadataPill"><TextBlock Text="{Binding Platform}" Classes="Caption" /></Border>
+                                    <Border Classes="MetadataPill"><TextBlock Text="{Binding TypeAndFormat}" Classes="Caption" /></Border>
+                                    <Border Classes="MetadataPill" IsVisible="{Binding !FileExists}">
+                                        <TextBlock Text="File missing" Foreground="#FCA5A5" FontSize="12" />
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="4" Text="{Binding FileName}" Classes="Caption"
+                                           TextTrimming="CharacterEllipsis" MaxLines="1" VerticalAlignment="Center" />
+                                <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                    <Button Content="Open File" Classes="Compact"
+                                            Command="{Binding $parent[UserControl].DataContext.OpenFileCommand}"
+                                            CommandParameter="{Binding}" IsEnabled="{Binding FileExists}" />
+                                    <Button Content="Open Folder" Classes="Compact"
+                                            Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Content="Remove" Classes="CompactDanger"
+                                            Command="{Binding $parent[UserControl].DataContext.RemoveCommand}"
+                                            CommandParameter="{Binding}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
