@@ -14,8 +14,7 @@ CommunityToolkit.Mvvm. Windows 11 x64 is the primary target.
 - Preserve operation coordination, safe final paths, and successful-download
   History. Cancelled operations must not enter History. Cleanup must stay limited
   to files owned by the operation.
-- Keep UI work on the dispatcher thread and blocking work off it. Use safe process
-  arguments, cancellation, hidden child windows, and process disposal.
+- Keep the UI responsive and preserve cancellation throughout media operations.
 
 ## Repository layout
 
@@ -23,7 +22,6 @@ CommunityToolkit.Mvvm. Windows 11 x64 is the primary target.
 - docs/PROJECT_SPEC.md: current scope and behavior.
 - docs/LICENSE_AUDIT.md: dependency licensing findings and remaining release work.
 - Packaging/: single-EXE publishing script and instructions.
-- .agents/skills/: focused workflows listed below.
 - README.md: developer setup and repository-level commands.
 
 ## Commands
@@ -42,21 +40,13 @@ Republish only when requested:
 powershell -NoProfile -ExecutionPolicy Bypass -File Packaging/Publish-SingleExe.ps1
 ```
 
-The packaged EXE stays at bin/SingleExe/ClipDL.exe. If a running development
-instance locks build output, use a temporary output directory; do not stop the
-user's instance. Remove temporary validation output after checking it.
+Output: bin/SingleExe/ClipDL.exe. Do not stop the user's running instance to
+replace locked build output; use a temporary output directory and remove it afterward.
 
-## Runtime paths
+## Storage and portability
 
-Use ApplicationPaths/ToolPaths instead of hardcoding paths.
-
-- Packaged tools: %LOCALAPPDATA%\ClipDL\Components; preserve user-updated tools.
-- Packaged Settings/History: %LOCALAPPDATA%\ClipDL\Data.
-- Licenses: %LOCALAPPDATA%\ClipDL\Licenses, including development runs.
-- Native libraries: .NET extraction cache, normally %TEMP%\.net.
-- Development tools/data: beside the built executable; source tools live in
-  ClipDL/Tools/ and are not committed.
-
+Use ApplicationPaths/ToolPaths; preserve user-updated tools and existing data.
+See README.md for storage locations and Packaging/README.md for package behavior.
 Do not introduce an installer or machine-wide configuration.
 
 ## Agent skills
