@@ -17,7 +17,7 @@ failures can still interrupt this; failures do not establish license compliance.
 Tools updated manually outside ClipDL do not automatically refresh their notices.
 
 This is a partial notice collection, not a completed redistribution clearance.
-See [the audit](../Packaging/LICENSE_AUDIT.md) for remaining requirements.
+See [the audit](../../docs/LICENSE_AUDIT.md) for remaining requirements.
 
 ## Provenance
 

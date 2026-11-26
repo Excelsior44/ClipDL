@@ -1,7 +1,8 @@
 # Dependency license audit
 
-Reviewed 2026-11-02 against `ClipDL.csproj`, the existing Release/win-x64
-restore graph, cached NuGet metadata, and the executables currently in `Tools/`.
+Reviewed 2026-11-02 against the application project (now `ClipDL/ClipDL.csproj`),
+the existing Release/win-x64 restore graph, cached NuGet metadata, and the
+executables in `ClipDL/Tools/`.
 This is an engineering inventory, not legal clearance or a complete notice bundle.
 No tool binaries were updated or single EXE republished during this work.
 
@@ -29,7 +30,7 @@ assets must be inventoried again after publishing.
 ## Current distribution gaps
 
 The tool archive still contains only the three executables. Collected license
-texts in `ThirdParty/` and ClipDL's LICENSE are embedded as initial copies,
+texts in `ClipDL/ThirdParty/` and ClipDL's LICENSE are embedded as initial copies,
 prepared in `%LOCALAPPDATA%\ClipDL\Licenses`, and accessible through Open Licenses Folder in Help → About.
 The YT-DLP updater retrieves the target release's notices before replacement and
 saves them in that central folder after verifying the installed version. This collection is

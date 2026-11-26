@@ -13,8 +13,8 @@ coverage/
 *.pdb
 
 # Downloaded development tools: keep their setup instructions in source control
-/Tools/*
-!/Tools/README.md
+/ClipDL/Tools/*
+!/ClipDL/Tools/README.md
 
 # Local application data and download artifacts
 /SESSION_LOG.md
@@ -36,7 +36,8 @@ ClipDL.history.json
 .vscode/
 .idea/
 .codex/
-.agents/
+/.agents/*
+!/.agents/skills/
 .aws/
 *.suo
 *.user

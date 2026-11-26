@@ -1,17 +1,18 @@
 # Single-EXE prototype
 
-From the project directory:
+From the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File Packaging/Publish-SingleExe.ps1
 ```
 
-The developer needs the .NET 10 SDK and the three tool executables in Tools/.
+The developer needs the .NET 10 SDK and the three tool executables in ClipDL/Tools/.
 No Visual Studio, C++ Build Tools, Native AOT, or installer is used.
 
 Output: **bin/SingleExe/ClipDL.exe**. Only that executable needs to be moved to
 test this package. The publishing profile is scoped to this script; normal
-`dotnet run` retains its existing development paths and data.
+`dotnet run --project ClipDL/ClipDL.csproj` uses development paths and data beside
+the executable in `ClipDL/bin/Debug/net10.0/`.
 
 ## Runtime locations
 
@@ -47,7 +48,7 @@ settings, History, test output, or build intermediates in a public download.
 Collected license texts are embedded as initial copies, prepared in
 `%LOCALAPPDATA%\ClipDL\Licenses`, and accessible through Open Licenses Folder in Help → About. YT-DLP
 updates refresh its documents in that same directory. The
-collection is not yet complete; see [LICENSE_AUDIT.md](LICENSE_AUDIT.md) and
-[ThirdParty/README.md](../ThirdParty/README.md) for provenance and outstanding
+collection is not yet complete; see [LICENSE_AUDIT.md](../docs/LICENSE_AUDIT.md) and
+[ThirdParty/README.md](../ClipDL/ThirdParty/README.md) for provenance and outstanding
 source/notice requirements. Republishing includes these resources without
 adding files beside ClipDL.exe.

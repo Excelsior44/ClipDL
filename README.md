@@ -41,7 +41,7 @@ You need:
 
 - Windows 11 x64.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
-- The three Windows tool executables listed in [Tools/README.md](Tools/README.md).
+- The three Windows tool executables listed in [ClipDL/Tools/README.md](ClipDL/Tools/README.md).
 
 VS Code or another editor is sufficient. Visual Studio and C++ Build Tools are
 not required for the current build and packaging workflow.
@@ -50,19 +50,19 @@ Tool binaries are intentionally excluded from Git. Before running download
 features or publishing the single EXE, prepare:
 
 ```text
-Tools/
+ClipDL/Tools/
 ├── README.md
 ├── yt-dlp.exe
 ├── ffmpeg.exe
 └── ffprobe.exe
 ```
 
-From the project directory:
+From the repository root:
 
 ```powershell
 dotnet restore
 dotnet build
-dotnet run
+dotnet run --project ClipDL/ClipDL.csproj
 ```
 
 Close a running development instance before rebuilding its executable.
@@ -71,7 +71,7 @@ missing components.
 
 ## Build the single-EXE prototype
 
-With the development tools present in Tools/, run:
+With the development tools present in ClipDL/Tools/, run from the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File Packaging/Publish-SingleExe.ps1
@@ -115,13 +115,13 @@ have not been completed.
 
 ## Project structure
 
-- Models/ — media, transfer, settings, History, and tool data.
-- Services/ — extraction, downloading, persistence, component preparation, and maintenance.
-- ViewModels/ — application state and commands.
-- Views/ and Themes/ — Avalonia interface and shared styling.
-- Assets/ — application icons and artwork.
+- ClipDL/ — application project; Models/, Services/, ViewModels/, Views/, Themes/, and Assets/.
+- ClipDL/ThirdParty/ — embedded license texts and their provenance.
+- ClipDL/Tools/ — developer-supplied tools and their setup instructions.
+- docs/ — current project specification and dependency license audit.
 - Packaging/ — single-EXE publishing script and documentation.
-- Tools/ — developer-supplied tools and their setup instructions.
+- .agents/skills/ — focused project guidance for coding agents.
+- ClipDL.slnx — solution for building from the repository root.
 
 ## Licensing and release readiness
 

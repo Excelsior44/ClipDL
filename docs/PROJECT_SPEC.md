@@ -118,10 +118,10 @@ launches and package changes. Development data is not automatically migrated.
 Deleting the EXE does not remove Local AppData files or the runtime cache.
 
 Developers supply `yt-dlp.exe`, `ffmpeg.exe`, and `ffprobe.exe` in the project's
-`Tools/` folder; those binaries and generated output are excluded from source
+`ClipDL/Tools/` folder; those binaries and generated output are excluded from source
 control. Building requires the .NET 10 SDK, without Visual Studio/C++ Build
-Tools. See [README.md](README.md), [Tools/README.md](Tools/README.md), and
-[Packaging/README.md](Packaging/README.md) for setup and publishing commands.
+Tools. See [README.md](../README.md), [Tools/README.md](../ClipDL/Tools/README.md), and
+[Packaging/README.md](../Packaging/README.md) for setup and publishing commands.
 
 ## Current limitations
 

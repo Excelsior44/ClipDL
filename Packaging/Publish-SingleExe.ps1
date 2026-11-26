@@ -3,11 +3,12 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+$appDirectory = Join-Path $projectRoot 'ClipDL'
 $buildDirectory = Join-Path $projectRoot 'bin\PackageBuild'
 $publishDirectory = Join-Path $projectRoot 'bin\SingleExe'
 $toolArchive = Join-Path $buildDirectory 'BundledTools.zip'
 $toolPaths = @('yt-dlp.exe', 'ffmpeg.exe', 'ffprobe.exe') | ForEach-Object {
-    $path = Join-Path $projectRoot "Tools\$_"
+    $path = Join-Path $appDirectory "Tools\$_"
     if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) {
         throw "Missing bundled tool: $path"
     }
@@ -17,7 +18,7 @@ $toolPaths = @('yt-dlp.exe', 'ffmpeg.exe', 'ffprobe.exe') | ForEach-Object {
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
 Compress-Archive -LiteralPath $toolPaths -DestinationPath $toolArchive -CompressionLevel Optimal -Force
 
-& dotnet publish (Join-Path $projectRoot 'ClipDL.csproj') -c Release -r win-x64 --self-contained true `
+& dotnet publish (Join-Path $appDirectory 'ClipDL.csproj') -c Release -r win-x64 --self-contained true `
     --artifacts-path $buildDirectory -o $publishDirectory `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
     -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false `
