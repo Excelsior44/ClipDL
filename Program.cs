@@ -16,6 +16,7 @@ sealed class Program
         try
         {
             BundledTools.EnsureAvailable();
+            LicenseFiles.EnsureAvailable();
             // Prepare persistent storage before initializing the user interface.
             _ = ApplicationPaths.DataDirectory;
         }

@@ -46,8 +46,39 @@ public partial class HelpViewModel : ViewModelBase
     public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}";
     public string StorageDescription => ClipDL.Services.ApplicationPaths.StorageDescription;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasLicenseFolderError))]
+    public partial string? LicenseFolderError { get; private set; }
+
+    public bool HasLicenseFolderError => !string.IsNullOrWhiteSpace(LicenseFolderError);
+
     [RelayCommand]
-    private void OpenTopic(string topic) => Topic = topic;
+    private void OpenLicensesFolder()
+    {
+        LicenseFolderError = null;
+        try
+        {
+            ClipDL.Services.LicenseFiles.EnsureAvailable();
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = ClipDL.Services.ApplicationPaths.LicensesDirectory,
+                UseShellExecute = true,
+            });
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or
+                                        System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            System.Diagnostics.Debug.WriteLine(exception);
+            LicenseFolderError = "ClipDL could not open the Licenses folder. Check that your Local AppData folder is accessible.";
+        }
+    }
+
+    [RelayCommand]
+    private void OpenTopic(string topic)
+    {
+        Topic = topic;
+        LicenseFolderError = null;
+    }
 
     [RelayCommand]
     private void Back() => Topic = null;

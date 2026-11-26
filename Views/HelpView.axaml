@@ -141,6 +141,15 @@
                     <StackPanel Spacing="7"><TextBlock Text="Powered by" Classes="SectionTitle" /><TextBlock Text="Built with .NET and Avalonia. YT-DLP handles media extraction and downloads; FFMPEG and FFPROBE provide media processing and inspection. Installed tool versions are available in Settings." Classes="Subtitle" TextWrapping="Wrap" /></StackPanel>
                     </StackPanel>
                 </Border>
+                <Border Classes="Card" Padding="24" IsVisible="{Binding IsAbout}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Third-Party Licenses" Classes="SectionTitle" />
+                        <TextBlock Text="ClipDL is licensed under GPLv3 and comes without warranty. You may modify and redistribute it under that license.&#10;Third-party components retain their own terms, which can be found in the licenses folder." Classes="Subtitle" TextWrapping="Wrap" />
+                        <Button Classes="Secondary" Content="Open Licenses Folder" HorizontalAlignment="Left"
+                                Command="{Binding OpenLicensesFolderCommand}" AutomationProperties.Name="Open Licenses Folder" />
+                        <TextBlock Text="{Binding LicenseFolderError}" IsVisible="{Binding HasLicenseFolderError}" Classes="Subtitle" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
     </Grid>

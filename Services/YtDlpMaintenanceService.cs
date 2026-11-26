@@ -49,33 +49,84 @@ public sealed class YtDlpMaintenanceService(ToolPaths paths, ToolHealthService h
     public async Task<UpdateInstallResult> UpdateAsync(CancellationToken cancellationToken)
     {
         if (!File.Exists(paths.YtDlp)) return new(false, null, "YT-DLP is missing from ClipDL's components folder.");
+        (string Version, string License, string Notices)? prepared = null;
+        var updaterStarted = false;
+        var noticesSaved = false;
         try
         {
-            var result = await ToolHealthService.RunAsync(paths.YtDlp, ["--update-to", "stable@latest"],
+            var release = await CheckForUpdateAsync("installed", cancellationToken);
+            if (release.Error is not null) return new(false, null, release.Error);
+            var version = release.LatestVersion!;
+            if (!System.Text.RegularExpressions.Regex.IsMatch(version, @"^\d{4}\.\d{2}\.\d{2}$"))
+                return new(false, null, "The stable release version could not be verified.");
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            var source = $"https://raw.githubusercontent.com/yt-dlp/yt-dlp/{version}/";
+            var license = await client.GetStringAsync(source + "LICENSE", cancellationToken);
+            var notices = await client.GetStringAsync(source + "THIRD_PARTY_LICENSES.txt", cancellationToken);
+            if (!license.Contains("Unlicense", StringComparison.OrdinalIgnoreCase) ||
+                !notices.Contains("THIRD-PARTY LICENSES", StringComparison.OrdinalIgnoreCase))
+                return new(false, null, "The release's license documents could not be verified. YT-DLP was not updated.");
+            prepared = (version, license, notices);
+            LicenseFiles.EnsureAvailable();
+            // Check storage before allowing the executable updater to run.
+            var probe = Path.Combine(ApplicationPaths.LicensesDirectory, Guid.NewGuid().ToString("N") + ".tmp");
+            try { await File.WriteAllTextAsync(probe, string.Empty, cancellationToken); }
+            finally { if (File.Exists(probe)) File.Delete(probe); }
+
+            updaterStarted = true;
+            var result = await ToolHealthService.RunAsync(paths.YtDlp, ["--update-to", $"stable@{version}"],
                 TimeSpan.FromMinutes(3), cancellationToken);
             LastDiagnostics = $"Exit={result.ExitCode}{Environment.NewLine}{result.StandardOutput}{Environment.NewLine}{result.StandardError}";
             if (result.ExitCode != 0) return new(false, null, MapUpdateError(result.StandardError));
-            var info = (await healthService.RefreshAsync(cancellationToken)).YtDlp;
-            return info.IsUsable
-                ? new(true, info.Version, null)
-                : new(false, null, "YT-DLP updated, but ClipDL could not verify the executable afterward.");
+            var info = (await healthService.RefreshAsync(CancellationToken.None)).YtDlp;
+            if (!info.IsUsable || info.Version != version)
+                return new(false, info.Version, "ClipDL could not verify the expected YT-DLP version after updating. Its license documents were not replaced.");
+            // Finish local notice writes even if cancellation arrives after replacement.
+            LicenseFiles.Write("YT-DLP-LICENSE.txt", license);
+            LicenseFiles.Write("YT-DLP-THIRD-PARTY-LICENSES.txt", notices);
+            LicenseFiles.Write("YT-DLP-VERSION.txt", $"YT-DLP {version}{Environment.NewLine}License documents: {source}{Environment.NewLine}");
+            noticesSaved = true;
+            return new(true, info.Version, null);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
         catch (OperationCanceledException exception)
         {
             LastDiagnostics = exception.ToString();
-            return new(false, null, "The YT-DLP update timed out. The existing executable was left in place.");
+            return new(false, null, "The YT-DLP update timed out. Refresh tool health to check the installed version.");
         }
         catch (UnauthorizedAccessException exception)
         {
             LastDiagnostics = exception.ToString();
-            return new(false, null, "ClipDL cannot update YT-DLP because its components folder is read-only.");
+            return new(false, null, "ClipDL could not write the YT-DLP executable or its license documents. Check permissions and refresh tool health.");
         }
         catch (Exception exception)
         {
             Debug.WriteLine(exception);
             LastDiagnostics = exception.ToString();
-            return new(false, null, "ClipDL could not start the YT-DLP updater. The existing executable was left in place.");
+            return new(false, null, "The YT-DLP update or its license preparation did not complete. Refresh tool health to check the installed version.");
+        }
+        finally
+        {
+            // The updater may have replaced itself just before cancellation/failure.
+            if (updaterStarted && !noticesSaved && prepared is { } documents)
+            {
+                try
+                {
+                    var installed = await ToolHealthService.RunAsync(paths.YtDlp, ["--version"],
+                        TimeSpan.FromSeconds(8), CancellationToken.None);
+                    if (installed.ExitCode == 0 && installed.StandardOutput.Trim() == documents.Version)
+                    {
+                        LicenseFiles.Write("YT-DLP-LICENSE.txt", documents.License);
+                        LicenseFiles.Write("YT-DLP-THIRD-PARTY-LICENSES.txt", documents.Notices);
+                        LicenseFiles.Write("YT-DLP-VERSION.txt", $"YT-DLP {documents.Version}{Environment.NewLine}");
+                    }
+                }
+                catch (Exception exception)
+                {
+                    LastDiagnostics += $"{Environment.NewLine}License reconciliation failed: {exception}";
+                    Debug.WriteLine(exception);
+                }
+            }
         }
     }
 

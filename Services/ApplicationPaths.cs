@@ -16,6 +16,8 @@ public static class ApplicationPaths
         ? Path.Combine(LocalRoot, "Components")
         : Path.Combine(AppContext.BaseDirectory, "Tools");
 
+    public static string LicensesDirectory => Path.Combine(LocalRoot, "Licenses");
+
     public static string StorageDescription => IsPackaged
         ? "Settings and History are saved in %LOCALAPPDATA%\\ClipDL\\Data. Bundled media tools are stored in %LOCALAPPDATA%\\ClipDL\\Components. These files remain when you delete the downloaded EXE."
         : "Settings and History are saved beside the application. Media tools are in its Tools folder.";

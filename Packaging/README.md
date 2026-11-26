@@ -43,3 +43,11 @@ This is a packaging prototype, not a cleared public release. Complete the
 licenses, third-party notices, and corresponding-source arrangements for the
 exact bundled binaries before redistribution. Do not include developers'
 settings, History, test output, or build intermediates in a public download.
+
+Collected license texts are embedded as initial copies, prepared in
+`%LOCALAPPDATA%\ClipDL\Licenses`, and accessible through Open Licenses Folder in Help → About. YT-DLP
+updates refresh its documents in that same directory. The
+collection is not yet complete; see [LICENSE_AUDIT.md](LICENSE_AUDIT.md) and
+[ThirdParty/README.md](../ThirdParty/README.md) for provenance and outstanding
+source/notice requirements. Republishing includes these resources without
+adding files beside ClipDL.exe.

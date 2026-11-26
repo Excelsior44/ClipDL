@@ -93,6 +93,7 @@ distribution, not in the source repository.
 | --- | --- | --- |
 | Media tools | Tools/ beside the built executable | %LOCALAPPDATA%\ClipDL\Components |
 | Settings and History | Beside the built executable | %LOCALAPPDATA%\ClipDL\Data |
+| Licenses and notices | %LOCALAPPDATA%\ClipDL\Licenses | %LOCALAPPDATA%\ClipDL\Licenses |
 | Extracted native libraries | Normal build output | Normally %TEMP%\.net, managed by .NET |
 | Downloaded media | Folder selected in Settings | Folder selected in Settings |
 

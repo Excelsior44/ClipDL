@@ -25,6 +25,8 @@
   <ItemGroup>
     <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="ThirdParty\*.txt" />
+    <EmbeddedResource Include="LICENSE" LogicalName="ClipDL.Licenses.ClipDL.txt" />
     <Content Include="Tools\**" Condition="'$(ClipDLPackaged)' != 'true'">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
