@@ -32,6 +32,6 @@ See [the audit](../../docs/LICENSE_AUDIT.md) for remaining requirements.
 | DotNet-LICENSE.txt, DotNet-THIRD-PARTY-NOTICES.txt | Microsoft.NETCore.App.Runtime.win-x64 10.0.11 NuGet package |
 | Skia-LICENSE.txt | [Skia revision referenced by SkiaSharp 3.119.4](https://github.com/mono/skia/blob/7dbfc07dd33181f84e0958afb7ee805c6c769f0b/LICENSE) |
 | Inter-LICENSE.txt | [Inter v4.1](https://github.com/rsms/inter/blob/v4.1/LICENSE.txt) |
-| YT-DLP-LICENSE.txt, YT-DLP-THIRD-PARTY-LICENSES.txt | [YT-DLP 2026.08.19](https://github.com/yt-dlp/yt-dlp/tree/2026.08.19) |
+| YT-DLP-LICENSE.txt, YT-DLP-THIRD-PARTY-LICENSES.txt | [YT-DLP 2026.12.12](https://github.com/yt-dlp/yt-dlp/tree/2026.12.12) |
 | FFMPEG-LICENSE.txt | [Gyan 9.0.1 essentials ZIP](https://github.com/GyanD/codexffmpeg/releases/download/9.0.1/ffmpeg-9.0.1-essentials_build.zip); both executable hashes match Tools/ |
 

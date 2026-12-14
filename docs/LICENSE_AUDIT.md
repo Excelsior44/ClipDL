@@ -8,6 +8,13 @@ No tool binaries were updated or single EXE republished during this work.
 
 ## Findings
 
+Bundled YT-DLP update, 2026-12-15: the source tool is now 2026.12.12.
+Its executable SHA-256 matches the official release asset digest:
+`4ECF269CF8D492DF9A1E5C8B52658A2B531BB18CB7739045229707FA3D8C76B6`.
+Both YT-DLP notice files were refreshed from that exact tag. The original
+inventory and fingerprints below describe the earlier audit; corresponding-source
+and distribution gaps remain unresolved.
+
 | Component | Observed version | License / distribution finding |
 | --- | --- | --- |
 | ClipDL source | 1.0.0 | GPL-3.0-only, as declared in the root README and LICENSE. |
