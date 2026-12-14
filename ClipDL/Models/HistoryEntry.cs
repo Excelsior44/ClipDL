@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace ClipDL.Models;
@@ -18,6 +19,6 @@ public sealed class HistoryEntry
     public DownloadMediaType MediaType { get; init; } = DownloadMediaType.Video;
 
     [JsonIgnore] public bool FileExists => File.Exists(OutputPath);
-    [JsonIgnore] public string CompletedAtDisplay => CompletedAtUtc.ToLocalTime().ToString("g");
+    [JsonIgnore] public string CompletedAtDisplay => CompletedAtUtc.ToLocalTime().ToString("dd-MMM-yyyy h:mm tt", CultureInfo.InvariantCulture);
     [JsonIgnore] public string TypeAndFormat => $"{MediaType} · {QualityLabel}";
 }

@@ -147,7 +147,7 @@
                                         <ItemsControl ItemsSource="{Binding Features}" ItemTemplate="{StaticResource PatchNoteBullet}" />
                                     </StackPanel>
                                     <StackPanel Spacing="8" IsVisible="{Binding HasBugfixes}">
-                                        <TextBlock Text="Bugfixes" FontWeight="SemiBold" />
+                                        <TextBlock Text="Bugfixes" FontSize="18" FontStyle="Italic" FontWeight="SemiBold" />
                                         <ItemsControl ItemsSource="{Binding Bugfixes}" ItemTemplate="{StaticResource PatchNoteBullet}" />
                                     </StackPanel>
                                 </StackPanel>

@@ -11,9 +11,9 @@
     <Product>ClipDL</Product>
     <Title>ClipDL</Title>
     <Description>A simple portable desktop application for downloading personal media from supported URLs.</Description>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
     <Authors>ClipDL</Authors>
     <Copyright>Copyright © 2026 ClipDL</Copyright>
   </PropertyGroup>

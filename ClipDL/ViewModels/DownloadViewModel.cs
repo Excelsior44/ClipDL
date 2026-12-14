@@ -47,6 +47,7 @@ public partial class DownloadViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasMedia))]
+    [NotifyPropertyChangedFor(nameof(HasCardsToClear))]
     [NotifyPropertyChangedFor(nameof(IsEmpty))]
     [NotifyPropertyChangedFor(nameof(DurationText))]
     [NotifyPropertyChangedFor(nameof(ResolutionText))]
@@ -84,6 +85,7 @@ public partial class DownloadViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDownloadActivity))]
+    [NotifyPropertyChangedFor(nameof(HasCardsToClear))]
     [NotifyPropertyChangedFor(nameof(IsProgressIndeterminate))]
     [NotifyPropertyChangedFor(nameof(CanOpenFolder))]
     public partial DownloadState? CurrentDownloadState { get; private set; }
@@ -101,9 +103,10 @@ public partial class DownloadViewModel : ViewModelBase
     public bool HasUrl => !string.IsNullOrWhiteSpace(Url);
     public bool HasThumbnail => Thumbnail is not null;
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
-    public bool IsEmpty => !IsInspecting && Media is null && !HasError;
+    public bool IsEmpty => !IsInspecting && (Media is null || HasError);
     public bool IsBusy => IsInspecting || IsDownloadActive;
     public bool HasDownloadActivity => CurrentDownloadState is not null;
+    public bool HasCardsToClear => HasMedia || HasDownloadActivity;
     public bool CanOpenFolder => CurrentDownloadState == DownloadState.Completed;
     public bool HasDownloadError => !string.IsNullOrWhiteSpace(DownloadError);
     public bool IsVideoMode => SelectedMediaType.Value == DownloadMediaType.Video;
@@ -112,11 +115,37 @@ public partial class DownloadViewModel : ViewModelBase
     public bool IsProgressIndeterminate => IsDownloadActive &&
         (CurrentDownloadState is DownloadState.Preparing or DownloadState.Processing || DownloadPercentage <= 0);
     private bool CanInspect => !IsBusy && !_operationCoordinator.IsUpdateActive;
+    private bool CanClearCards => (HasUrl || HasError || HasCardsToClear) && !IsBusy;
+
+    partial void OnUrlChanged(string value) => ClearCardsCommand.NotifyCanExecuteChanged();
+    partial void OnErrorMessageChanged(string? value) => ClearCardsCommand.NotifyCanExecuteChanged();
     private bool CanDownload => Media is not null && !IsDownloadActive && !_operationCoordinator.IsUpdateActive &&
         (IsVideoMode ? SelectedQuality is not null : Media.HasAudio && SelectedAudioFormat is not null);
 
     [RelayCommand]
     private void ClearUrl() => Url = string.Empty;
+
+    [RelayCommand]
+    private void DismissError() => ErrorMessage = null;
+
+    [RelayCommand(CanExecute = nameof(CanClearCards))]
+    private void ClearCards()
+    {
+        if (!CanClearCards) return;
+        Url = string.Empty;
+        ResetCards();
+    }
+
+    private void ResetCards()
+    {
+        Media = null;
+        SelectedQuality = null;
+        var thumbnail = Thumbnail;
+        Thumbnail = null;
+        thumbnail?.Dispose();
+        ErrorMessage = null;
+        ResetDownloadActivity();
+    }
 
     public string DurationText
     {
@@ -136,7 +165,13 @@ public partial class DownloadViewModel : ViewModelBase
         ? "Format varies"
         : Media.Extension;
 
-    partial void OnMediaChanged(MediaInfo? value) => DownloadCommand.NotifyCanExecuteChanged();
+    partial void OnMediaChanged(MediaInfo? value)
+    {
+        DownloadCommand.NotifyCanExecuteChanged();
+        ClearCardsCommand.NotifyCanExecuteChanged();
+    }
+
+    partial void OnCurrentDownloadStateChanged(DownloadState? value) => ClearCardsCommand.NotifyCanExecuteChanged();
 
     partial void OnSelectedQualityChanged(MediaFormat? value) => DownloadCommand.NotifyCanExecuteChanged();
 
@@ -148,17 +183,20 @@ public partial class DownloadViewModel : ViewModelBase
     {
         InspectCommand.NotifyCanExecuteChanged();
         DownloadCommand.NotifyCanExecuteChanged();
+        ClearCardsCommand.NotifyCanExecuteChanged();
     }
 
     partial void OnIsInspectingChanged(bool value)
     {
         OnPropertyChanged(nameof(IsBusy));
         InspectCommand.NotifyCanExecuteChanged();
+        ClearCardsCommand.NotifyCanExecuteChanged();
     }
 
     [RelayCommand(CanExecute = nameof(CanInspect), IncludeCancelCommand = true)]
     private async Task InspectAsync(CancellationToken cancellationToken)
     {
+        if (IsBusy) return;
         ErrorMessage = null;
         using var operation = _operationCoordinator.TryBeginMediaOperation();
         if (operation is null)
@@ -166,18 +204,15 @@ public partial class DownloadViewModel : ViewModelBase
             ErrorMessage = "Wait for the YT-DLP update to finish before analyzing media.";
             return;
         }
+        ResetCards();
         if (!Uri.TryCreate(Url.Trim(), UriKind.Absolute, out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
-            ErrorMessage = "Enter a valid HTTP or HTTPS media URL.";
+            ErrorMessage = "Enter a valid HTTP/HTTPS media URL.";
             return;
         }
 
         IsInspecting = true;
-        Media = null;
-        SelectedQuality = null;
-        Thumbnail?.Dispose();
-        Thumbnail = null;
 
         try
         {
@@ -312,7 +347,7 @@ public partial class DownloadViewModel : ViewModelBase
             IsDownloadActive = false;
             if (wasCancelled)
             {
-                ClearCancelledDownloadActivity();
+                ResetDownloadActivity();
             }
             OnPropertyChanged(nameof(IsProgressIndeterminate));
         }
@@ -321,7 +356,7 @@ public partial class DownloadViewModel : ViewModelBase
     [RelayCommand]
     private void CancelDownloadExplicitly() => _explicitDownloadCancellation?.Cancel();
 
-    private void ClearCancelledDownloadActivity()
+    private void ResetDownloadActivity()
     {
         CurrentDownloadState = null;
         DownloadPercentage = 0;

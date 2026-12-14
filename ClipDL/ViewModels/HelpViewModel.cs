@@ -28,7 +28,19 @@ public partial class HelpViewModel : ViewModelBase
 
     public IReadOnlyList<PatchNotesEntry> PatchNotes { get; } =
     [
-        new("Version 1.0", "2026-10-28",
+        new("Version 1.1", "14-Dec-2026",
+        [
+            "Add a Clear button next to Analyze to reset the URL, media preview, and download activity without deleting saved files or history.",
+            "Add a Dismiss button to media analysis error messages."
+        ],
+        [
+            "Align format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles.",
+            "Make the Downloads empty state adapt to error messages while keeping the default media preview visible.",
+            "Unify date formatting across History and Patch Notes, with time shown only in History.",
+            "Improve error message wording and correct typos.",
+            "Clear the previous media preview and download activity when Analyze is clicked to prevent stale cards from being squeezed by error messages."
+        ]),
+        new("Version 1.0", "28-Oct-2026",
         [
             "Analyze public single-media links from YT-DLP-supported sites, with a thumbnail preview and available media details.",
             "Download videos with selectable quality, preferring MP4-compatible options with MKV as the final merge fallback.",
@@ -44,7 +56,7 @@ public partial class HelpViewModel : ViewModelBase
         [])
     ];
 
-    public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(2) ?? "1.0"}";
+    public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(2) ?? "1.1"}";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLicenseFolderError))]
