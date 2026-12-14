@@ -133,6 +133,11 @@ public partial class DownloadViewModel : ViewModelBase
     {
         if (!CanClearCards) return;
         Url = string.Empty;
+        ResetCards();
+    }
+
+    private void ResetCards()
+    {
         Media = null;
         SelectedQuality = null;
         var thumbnail = Thumbnail;
@@ -191,6 +196,7 @@ public partial class DownloadViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanInspect), IncludeCancelCommand = true)]
     private async Task InspectAsync(CancellationToken cancellationToken)
     {
+        if (IsBusy) return;
         ErrorMessage = null;
         using var operation = _operationCoordinator.TryBeginMediaOperation();
         if (operation is null)
@@ -198,6 +204,7 @@ public partial class DownloadViewModel : ViewModelBase
             ErrorMessage = "Wait for the YT-DLP update to finish before analyzing media.";
             return;
         }
+        ResetCards();
         if (!Uri.TryCreate(Url.Trim(), UriKind.Absolute, out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
@@ -206,10 +213,6 @@ public partial class DownloadViewModel : ViewModelBase
         }
 
         IsInspecting = true;
-        Media = null;
-        SelectedQuality = null;
-        Thumbnail?.Dispose();
-        Thumbnail = null;
 
         try
         {

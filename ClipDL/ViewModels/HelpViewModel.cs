@@ -37,7 +37,8 @@ public partial class HelpViewModel : ViewModelBase
             "Align format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles.",
             "Make the Downloads empty state adapt to error messages while keeping the default media preview visible.",
             "Unify date formatting across History and Patch Notes, with time shown only in History.",
-            "Improve error message wording and correct typos."
+            "Improve error message wording and correct typos.",
+            "Clear the previous media preview and download activity when Analyze is clicked to prevent stale cards from being squeezed by error messages."
         ]),
         new("Version 1.0", "28-Oct-2026",
         [
