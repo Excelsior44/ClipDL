@@ -30,14 +30,14 @@ public partial class HelpViewModel : ViewModelBase
     [
         new("Version 1.1", "14-Dec-2026",
         [
-            "Added a Clear button next to Analyze to reset the URL, media preview, and download activity without deleting saved files or history.",
-            "Added a dismiss button to media analysis error messages."
+            "Add a Clear button next to Analyze to reset the URL, media preview, and download activity without deleting saved files or history.",
+            "Add a dismiss button to media analysis error messages."
         ],
         [
-            "Aligned format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles.",
-            "Made the Downloads empty state adapt to error messages while keeping the default media preview visible.",
-            "Unified date formatting across History and Patch Notes, with time shown only in History.",
-            "Improved error message wording and corrected typos."
+            "Align format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles.",
+            "Make the Downloads empty state adapt to error messages while keeping the default media preview visible.",
+            "Unify date formatting across History and Patch Notes, with time shown only in History.",
+            "Improve error message wording and correct typos."
         ]),
         new("Version 1.0", "28-Oct-2026",
         [
