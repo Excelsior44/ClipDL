@@ -28,17 +28,18 @@ public partial class HelpViewModel : ViewModelBase
 
     public IReadOnlyList<PatchNotesEntry> PatchNotes { get; } =
     [
-        new("Version 1.1", "2026-12-14",
+        new("Version 1.1", "14-Dec-2026",
         [
-            "Dismiss media analysis errors with a close button.",
-            "Clear the media preview and download activity together without deleting saved files or history.",
-            "Simplified the Downloads empty state."
+            "Added a Clear button next to Analyze to reset the URL, media preview, and download activity without deleting saved files or history.",
+            "Added a dismiss button to media analysis error messages."
         ],
         [
-            "Keep the default media preview visible after analysis errors, with a fixed preview size and a compact Downloads empty panel.",
-            "Align format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles."
+            "Aligned format, quality, and download controls with the bottom of the media thumbnail, including wrapped titles.",
+            "Made the Downloads empty state adapt to error messages while keeping the default media preview visible.",
+            "Unified date formatting across History and Patch Notes, with time shown only in History.",
+            "Improved error message wording and corrected typos."
         ]),
-        new("Version 1.0", "2026-10-28",
+        new("Version 1.0", "28-Oct-2026",
         [
             "Analyze public single-media links from YT-DLP-supported sites, with a thumbnail preview and available media details.",
             "Download videos with selectable quality, preferring MP4-compatible options with MKV as the final merge fallback.",
