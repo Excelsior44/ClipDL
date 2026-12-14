@@ -24,7 +24,7 @@ Public binary release preparation and clean-machine validation are still pending
 The interface uses Avalonia and MVVM, with a fixed 1100 × 720 window.
 Windows 11 x64 is the primary target.
 
-## Supported media
+## Supported Media
 
 The shared YT-DLP workflow targets YouTube, X / Twitter, Instagram, and TikTok,
 with best-effort support for other YT-DLP-supported single-media links.
@@ -35,9 +35,9 @@ Playlists, queues, batches, parallel downloads, authentication/cookies, and DRM
 circumvention are not implemented. The analyzed container badge is metadata,
 not a guarantee of the final output extension.
 
-## Developer setup
+## Developer Setup
 
-You need:
+Requirements:
 
 - Windows 11 x64.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
@@ -69,7 +69,7 @@ Close a running development instance before rebuilding its executable.
 The UI can open without the media tools, but affected operations will report
 missing components.
 
-## Build the single-EXE prototype
+## Build the Single-EXE Prototype
 
 With the development tools present in ClipDL/Tools/, run from the repository root:
 
@@ -87,14 +87,14 @@ See [Packaging/README.md](Packaging/README.md) for packaging behavior and releas
 limitations. Generated executables belong in GitHub Releases when ready for
 distribution, not in the source repository.
 
-## Storage and removal
+## Storage and Removal
 
 | Files | Development build | Single-EXE package |
 | --- | --- | --- |
-| Media tools | Tools/ beside the built executable | %LOCALAPPDATA%\ClipDL\Components |
-| Settings and History | Beside the built executable | %LOCALAPPDATA%\ClipDL\Data |
-| Licenses and notices | %LOCALAPPDATA%\ClipDL\Licenses | %LOCALAPPDATA%\ClipDL\Licenses |
-| Extracted native libraries | Normal build output | Normally %TEMP%\.net, managed by .NET |
+| Media tools | `Tools/` beside the built executable | `%LOCALAPPDATA%\ClipDL\Components` |
+| Settings and History | Beside the built executable | `%LOCALAPPDATA%\ClipDL\Data` |
+| Licenses and notices | `%LOCALAPPDATA%\ClipDL\Licenses` | `%LOCALAPPDATA%\ClipDL\Licenses` |
+| Extracted native libraries | Normal build output | Normally `%TEMP%\.net`, managed by .NET |
 | Downloaded media | Folder selected in Settings | Folder selected in Settings |
 
 The packaged app prepares missing or empty tools on launch and reuses existing
@@ -103,7 +103,7 @@ development Settings/History or replace existing nonempty tools with those from
 a later app package.
 
 Deleting the packaged EXE does not delete saved data, tools, or the runtime
-cache. After closing ClipDL, deleting %LOCALAPPDATA%\ClipDL removes its local
+cache. After closing ClipDL, deleting `%LOCALAPPDATA%\ClipDL` removes its local
 tools, Settings, and History. Downloaded media is separate; removing History
 entries does not delete it.
 
@@ -113,17 +113,17 @@ There is currently no permanent automated test suite. Formal performance
 benchmarks and clean-machine verification without an installed .NET runtime
 have not been completed.
 
-## Project structure
+## Project Structure
 
-- ClipDL/ — application project; Models/, Services/, ViewModels/, Views/, Themes/, and Assets/.
-- ClipDL/ThirdParty/ — embedded license texts and their provenance.
-- ClipDL/Tools/ — developer-supplied tools and their setup instructions.
-- docs/ — current project specification and dependency license audit.
-- Packaging/ — single-EXE publishing script and documentation.
-- .agents/skills/ — focused project guidance for coding agents.
-- ClipDL.slnx — solution for building from the repository root.
+- `ClipDL/` — Application project; `Models/`, `Services/`, `ViewModels/`, `Views/`, `Themes/`, and `Assets/`.
+- `ClipDL/ThirdParty/` — Embedded license texts and their provenance.
+- `ClipDL/Tools/` — Developer-supplied tools and their setup instructions.
+- `docs/` — Current project specification and dependency license audit.
+- `Packaging/` — Single-EXE publishing script and documentation.
+- `.agents/skills/` — Focused project guidance for coding agents.
+- `ClipDL.slnx` — Solution for building from the repository root.
 
-## Licensing and release readiness
+## Licensing and Release Readiness
 
 ClipDL's own source code is licensed under the
 [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`).
