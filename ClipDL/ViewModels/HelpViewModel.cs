@@ -44,8 +44,7 @@ public partial class HelpViewModel : ViewModelBase
         [])
     ];
 
-    public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}";
-    public string StorageDescription => ClipDL.Services.ApplicationPaths.StorageDescription;
+    public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(2) ?? "1.0"}";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLicenseFolderError))]
