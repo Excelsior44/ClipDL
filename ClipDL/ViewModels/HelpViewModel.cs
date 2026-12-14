@@ -28,19 +28,20 @@ public partial class HelpViewModel : ViewModelBase
 
     public IReadOnlyList<PatchNotesEntry> PatchNotes { get; } =
     [
-        new("v1.0.0", "2026-10-28",
+        new("Version 1.0", "2026-10-28",
         [
-            "Added single-media video downloads and MP3, M4A, and best-available audio output.",
-            "Added a configurable download folder and History with Open File, Open Folder, and removal actions.",
-            "Added tool health checks, manual YT-DLP updates, and access to ClipDL's local folder.",
-            "Added Documentation & FAQ, Patch Notes, and About, with clearer navigation and version information.",
-            "Added a single-EXE packaging prototype with bundled tools and persistent local Settings and History."
+            "Analyze public single-media links from YT-DLP-supported sites, with a thumbnail preview and available media details.",
+            "Download videos with selectable quality, preferring MP4-compatible options with MKV as the final merge fallback.",
+            "Extract audio as MP3, M4A, or the best available source format.",
+            "Follow live download progress, transferred size, total size, speed, and processing status.",
+            "Cancel active downloads with cleanup of operation-owned temporary files; closing the app waits for active-download cancellation and cleanup.",
+            "Choose a download folder and optionally open it automatically after a successful download.",
+            "Keep a history of completed downloads with Open File, Open Folder, Remove, and Clear History actions.",
+            "Check YT-DLP, FFMPEG, and FFPROBE health, detect a supported JavaScript runtime, and manually check for and install stable YT-DLP updates.",
+            "Read Documentation & FAQ, Patch Notes, and About, and open the third-party licenses folder.",
+            "Run a self-contained single EXE without installation, with bundled media tools and persistent local settings and history."
         ],
-        [
-            "Fixed inconsistent transfer details and retained valid size and speed information during downloads.",
-            "Fixed cancelled downloads remaining visible and improved cleanup of owned temporary files after cancellation or window close.",
-            "Fixed unnecessary MKV selection for MP4-compatible media while preserving fallback for other stream combinations."
-        ])
+        [])
     ];
 
     public string VersionText => $"Version {typeof(HelpViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}";
