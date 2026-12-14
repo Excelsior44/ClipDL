@@ -8,7 +8,7 @@ FFMPEG/FFPROBE for media processing and inspection.
 
 The application is functional. A self-contained single-EXE packaging prototype
 exists; public binary release preparation and clean-machine validation remain
-incomplete. The application version is 1.0.0.
+incomplete. The current development version is 1.1.
 
 ## Technology and interface
 
