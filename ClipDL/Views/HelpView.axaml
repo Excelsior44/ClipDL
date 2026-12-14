@@ -80,21 +80,43 @@
                     <StackPanel Spacing="22">
                         <TextBlock Text="Getting Started" Classes="SectionTitle" />
                         <StackPanel Spacing="7">
-                            <TextBlock Text="Analyze and download" FontWeight="SemiBold" />
-                            <TextBlock Text="Paste a public single-media URL, select Analyze, then choose Video or Audio and the quality or audio format. Select Download to save it to your configured folder." Classes="Subtitle" TextWrapping="Wrap" />
+                            <TextBlock Text="1. Paste a link" FontWeight="SemiBold" />
+                            <TextBlock Text="Copy the link to a public video or reel from a supported site. Open Download and paste it into the URL field." Classes="Subtitle" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Spacing="7">
-                            <TextBlock Text="Download folder and History" FontWeight="SemiBold" />
-                            <TextBlock Text="Choose your destination in Settings. Completed downloads appear in History, where you can open the file or folder. Removing a History entry does not delete the media file." Classes="Subtitle" TextWrapping="Wrap" />
+                            <TextBlock Text="2. Analyze the media" FontWeight="SemiBold" />
+                            <TextBlock Text="Select Analyze and wait for the media preview and available download options to appear." Classes="Subtitle" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="3. Choose your format" FontWeight="SemiBold" />
+                            <TextBlock Text="Choose Video and an available quality, or choose Audio and select MP3, M4A, or Best available." Classes="Subtitle" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="4. Start the download" FontWeight="SemiBold" />
+                            <TextBlock Text="To change where files are saved, open Settings and select Browse next to Download Folder, then return to Download. Select Download to begin. Follow its progress in the Downloads section, or select Cancel to stop it." Classes="Subtitle" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="5. Find your file" FontWeight="SemiBold" />
+                            <TextBlock Text="When the download finishes, select Open Folder. You can also find completed downloads in History and use Open File or Open Folder. Removing a History entry does not delete the saved file." Classes="Subtitle" TextWrapping="Wrap" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border Classes="Card" Padding="24" IsVisible="{Binding IsDocumentation}">
                     <StackPanel Spacing="22">
-                        <TextBlock Text="FAQ" Classes="SectionTitle" />
+                        <TextBlock Text="Frequently Asked Questions (FAQ)" Classes="SectionTitle" />
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="Is the application fully portable?" FontWeight="SemiBold" />
+                            <TextBlock Classes="Subtitle" TextWrapping="Wrap">
+                                <Run Text="ClipDL runs directly from a single EXE without an installation process or a separate .NET runtime installation. It does create supporting files: media tools, settings, history and licenses are stored in " />
+                                <Run Text="&#8201;%localappdata%\ClipDL&#8201;" FontFamily="Consolas" Foreground="{DynamicResource PrimaryTextBrush}" Background="#3A414D" />
+                                <Run Text=", while native libraries are extracted to the .NET cache, normally under " />
+                                <Run Text="&#8201;%temp%\.net&#8201;" FontFamily="Consolas" Foreground="{DynamicResource PrimaryTextBrush}" Background="#3A414D" />
+                                <Run Text=". These files remain after you delete the EXE, so the app is portable to run but is not entirely self-contained in its own folder." />
+                            </TextBlock>
+                        </StackPanel>
                         <StackPanel Spacing="7">
                             <TextBlock Text="Why did I get an MKV?" FontWeight="SemiBold" />
-                            <TextBlock Text="The preview container describes the analyzed media. ClipDL prefers MP4-compatible options and may merge separate streams into MKV to preserve the media without lossy conversion. The completed filename shows the actual output format." Classes="Subtitle" TextWrapping="Wrap" />
+                            <TextBlock Text="ClipDL prefers MP4-compatible options and uses MKV as the final fallback when the selected streams cannot be merged into MP4 without lossy conversion. The preview container describes the analyzed media; the completed filename shows the actual output format." Classes="Subtitle" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Spacing="7">
                             <TextBlock Text="Why is information missing or media unavailable?" FontWeight="SemiBold" />
