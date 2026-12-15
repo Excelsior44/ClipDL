@@ -37,7 +37,7 @@ not a guarantee of the final output extension.
 
 ## Developer Setup
 
-You need:
+Requirements:
 
 - Windows 11 x64.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
