@@ -64,7 +64,5 @@ Use the relevant project skill when its workflow applies:
 - No permanent test suite exists. Add one only when requested; do not create empty
   test projects, CI scaffolding, or temporary validation code in source folders.
 - Keep documentation consistent with intentional behavior and path changes.
-- Update SESSION_LOG.md only for major milestones or explicit requests; preserve
-  earlier entries unless asked to rewrite them. This file remains local-only.
 - Keep generated binaries, credentials, app data, and machine-specific settings
   out of source control. Commit or push only when requested.

@@ -17,7 +17,6 @@ coverage/
 !/ClipDL/Tools/README.md
 
 # Local application data and download artifacts
-/SESSION_LOG.md
 ClipDL.settings.json
 ClipDL.history.json
 /Downloads/
