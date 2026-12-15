@@ -69,6 +69,23 @@ Close a running development instance before rebuilding its executable.
 The UI can open without the media tools, but affected operations will report
 missing components.
 
+## Continuous Integration
+
+GitHub Actions runs Windows Debug and Release builds on pushes to `main` and pull
+requests targeting `main`. Restore audits direct and transitive NuGet dependencies; any
+reported vulnerability, audit warning, or compiler warning fails validation.
+The workflow can also be started manually from the Actions tab.
+
+Dependabot checks NuGet packages and GitHub Actions weekly on Mondays at 09:00
+Europe/Sofia and opens update PRs. Related Avalonia packages are grouped together.
+Updates are not merged automatically. Bundled YT-DLP/FFMPEG/FFPROBE executables
+are outside these checks.
+
+These checks do not run media downloads, publish the single EXE, or replace UI
+testing. There is no automated test suite or formatting gate yet. After the
+workflow is merged into `main`, configure its status check as required before
+merging PRs if supported by the repository's plan and settings.
+
 ## Build the Single-EXE Prototype
 
 With the development tools present in ClipDL/Tools/, run from the repository root:
@@ -121,6 +138,7 @@ have not been completed.
 - `docs/` — Current project specification and dependency license audit.
 - `Packaging/` — Single-EXE publishing script and documentation.
 - `.agents/skills/` — Focused project guidance for coding agents.
+- `.github/` — GitHub Actions CI Workflow and Dependabot Update configuration.
 - `ClipDL.slnx` — Solution for building from the repository root.
 
 ## Licensing and Release Readiness

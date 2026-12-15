@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows build and dependency audit
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore and audit Debug dependencies
+        run: dotnet restore ClipDL.slnx -p:Configuration=Debug -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low --force-evaluate --no-http-cache -warnaserror
+
+      - name: Build Debug
+        run: dotnet build ClipDL.slnx --configuration Debug --no-restore -warnaserror
+
+      - name: Restore and audit Release dependencies
+        run: dotnet restore ClipDL.slnx -p:Configuration=Release -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low --force-evaluate --no-http-cache -warnaserror
+
+      - name: Build Release
+        run: dotnet build ClipDL.slnx --configuration Release --no-restore -warnaserror
