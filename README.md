@@ -71,8 +71,8 @@ missing components.
 
 ## Continuous Integration
 
-GitHub Actions runs Windows Debug and Release builds on pushes and pull requests
-targeting `main`. Restore audits direct and transitive NuGet dependencies; any
+GitHub Actions runs Windows Debug and Release builds on pushes to `main` and pull
+requests targeting `main`. Restore audits direct and transitive NuGet dependencies; any
 reported vulnerability, audit warning, or compiler warning fails validation.
 The workflow can also be started manually from the Actions tab.
 
