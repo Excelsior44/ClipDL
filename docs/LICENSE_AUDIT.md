@@ -8,6 +8,13 @@ No tool binaries were updated or single EXE republished during this work.
 
 ## Findings
 
+Native notices update, 2026-12-15: the identical THIRD-PARTY-NOTICES.txt files
+from SkiaSharp.NativeAssets.Win32 3.119.4 and HarfBuzzSharp.NativeAssets.Win32
+8.3.1.3 are retained verbatim as one shared notice in `ClipDL/ThirdParty/`.
+The existing resource wildcard embeds it, and startup prepares the missing file
+in the central Licenses folder. This closes that notice omission; it does not
+resolve the remaining source-distribution or native-component review work.
+
 Avalonia update, 2026-12-15: Avalonia packages, including Fonts.Inter, now resolve
 to 12.2.1, and MicroCom.Runtime resolves to 0.11.7. Avalonia and MicroCom license
 texts match the retained notices when compared with their versioned upstream

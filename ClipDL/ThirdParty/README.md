@@ -28,6 +28,7 @@ See [the audit](../../docs/LICENSE_AUDIT.md) for remaining requirements.
 | MicroCom-LICENSE.txt | [MicroCom.Runtime 0.11.7 package repository commit](https://github.com/kekekeks/MicroCom/tree/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815) |
 | SkiaSharp-LICENSE.txt | SkiaSharp 3.119.4 NuGet package |
 | HarfBuzzSharp-LICENSE.txt | HarfBuzzSharp 8.3.1.3 NuGet package |
+| SkiaSharp-HarfBuzzSharp-THIRD-PARTY-NOTICES.txt | Identical THIRD-PARTY-NOTICES.txt files from SkiaSharp.NativeAssets.Win32 3.119.4 and HarfBuzzSharp.NativeAssets.Win32 8.3.1.3 NuGet packages; retained once, verbatim |
 | ANGLE-LICENSE.txt | Avalonia.Angle.Windows.Natives 2.1.27548.20260419 NuGet package |
 | DotNet-LICENSE.txt, DotNet-THIRD-PARTY-NOTICES.txt | Microsoft.NETCore.App.Runtime.win-x64 10.0.11 NuGet package |
 | Skia-LICENSE.txt | [Skia revision referenced by SkiaSharp 3.119.4](https://github.com/mono/skia/blob/7dbfc07dd33181f84e0958afb7ee805c6c769f0b/LICENSE) |
