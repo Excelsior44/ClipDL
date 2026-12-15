@@ -8,6 +8,11 @@ No tool binaries were updated or single EXE republished during this work.
 
 ## Findings
 
+Avalonia update, 2026-12-15: Avalonia packages, including Fonts.Inter, now resolve
+to 12.2.1, and MicroCom.Runtime resolves to 0.11.7. Avalonia and MicroCom license
+texts match the retained notices when compared with their versioned upstream
+sources. SkiaSharp, HarfBuzzSharp, and ANGLE versions remain unchanged.
+
 Bundled YT-DLP update, 2026-12-15: the source tool is now 2026.12.12.
 Its executable SHA-256 matches the official release asset digest:
 `4ECF269CF8D492DF9A1E5C8B52658A2B531BB18CB7739045229707FA3D8C76B6`.
