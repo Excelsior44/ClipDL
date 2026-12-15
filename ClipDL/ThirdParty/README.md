@@ -23,9 +23,9 @@ See [the audit](../../docs/LICENSE_AUDIT.md) for remaining requirements.
 
 | Files | Source |
 | --- | --- |
-| Avalonia-LICENSE.txt | [Avalonia 12.1.2](https://github.com/AvaloniaUI/Avalonia/blob/12.1.2/licence.md) |
+| Avalonia-LICENSE.txt | [Avalonia 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/licence.md) |
 | CommunityToolkit-LICENSE.txt | [CommunityToolkit 8.4.2](https://github.com/CommunityToolkit/dotnet/blob/v8.4.2/License.md) |
-| MicroCom-LICENSE.txt | [Package repository commit](https://github.com/kekekeks/MicroCom/tree/76785efcafd91b5902fd19dd11145f6dd655b7b4) |
+| MicroCom-LICENSE.txt | [MicroCom.Runtime 0.11.7 package repository commit](https://github.com/kekekeks/MicroCom/tree/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815) |
 | SkiaSharp-LICENSE.txt | SkiaSharp 3.119.4 NuGet package |
 | HarfBuzzSharp-LICENSE.txt | HarfBuzzSharp 8.3.1.3 NuGet package |
 | ANGLE-LICENSE.txt | Avalonia.Angle.Windows.Natives 2.1.27548.20260419 NuGet package |
